@@ -1,0 +1,109 @@
+# Sistema Operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales de editores
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.code-workspace
+
+# Variables de entorno y configuración local
+.env
+.env.local
+.env.*.local
+config.local.*
+
+# Respaldos automáticos
+*.bak
+*.backup
+*.tmp
+*~backup
+
+# Archivos de log
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencias y paquetes
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Entornos virtuales Python
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Archivos compilados
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Archivos grandes o binarios (exceptuando los necesarios)
+*.iso
+*.img
+*.bin
+*.zip
+*.tar.gz
+*.rar
+
+# Archivos de dispositivos y hardware
+*.pcap
+
+# Credenciales y claves
+*.pem
+*.key
+*.cert
+*.crt
+id_rsa
+id_rsa.pub
+*.ssh
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Cachés
+.cache/
+*.cache
+
+# Build y dist
+dist/
+build/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Documentos temporales
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+
+# Archivos específicos del proyecto que no deben versionarse
+# Descomenta según sea necesario:
+# documents/privados/
+# tutorials/borradores/

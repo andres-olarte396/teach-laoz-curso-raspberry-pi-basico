@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Simulador GPIO Raspberry Pi</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        text-align: center;
+        background: #333;
+        color: white;
+      }
+      .board {
+        background: #27ae60;
+        width: 400px;
+        height: 300px;
+        margin: 20px auto;
+        border-radius: 10px;
+        position: relative;
+        border: 5px solid #2ecc71;
+      }
+      .gpio-header {
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        gap: 2px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+      }
+      .pin {
+        width: 10px;
+        height: 10px;
+        background: gold;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .circuit {
+        margin-top: 50px;
+      }
+      .led {
+        width: 50px;
+        height: 50px;
+        background: #555;
+        border-radius: 50%;
+        margin: 20px auto;
+        border: 2px solid #fff;
+        transition: background 0.1s;
+      }
+      .led.on {
+        background: #e74c3c;
+        box-shadow: 0 0 20px #c0392b;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 1.2em;
+        cursor: pointer;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+      }
+      button:hover {
+        background: #2980b9;
+      }
+
+      code {
+        background: #222;
+        padding: 10px;
+        display: block;
+        margin: 20px auto;
+        width: 80%;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Simulador GPIO Simplificado</h1>
+    <p>Prueba tu código Python virtualmente antes de quemar nada.</p>
+
+    <div class="board">
+      <h3 style="padding-top: 100px">Raspberry Pi Virtual</h3>
+    </div>
+
+    <div class="circuit">
+      <div id="myLed" class="led"></div>
+      <p>GPIO 17 (Pin 11)</p>
+    </div>
+
+    <div class="controls">
+      <button onclick="toggleLed()">Ejecutar: led.toggle()</button>
+    </div>
+
+    <code>
+      >>> from gpiozero import LED<br />
+      >>> led = LED(17)<br />
+      >>> led.toggle()
+      <span id="console-output" style="color: yellow"># Estado: OFF</span>
+    </code>
+
+    <script>
+      let isOn = false;
+      function toggleLed() {
+        isOn = !isOn;
+        const led = document.getElementById("myLed");
+        const output = document.getElementById("console-output");
+
+        if (isOn) {
+          led.classList.add("on");
+          output.innerText = "# Estado: ON";
+        } else {
+          led.classList.remove("on");
+          output.innerText = "# Estado: OFF";
+        }
+      }
+    </script>
+  </body>
+</html>

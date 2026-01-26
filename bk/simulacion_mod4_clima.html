@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Termostato (Mod 4)</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; text-align: center; background: #dfe6e9; color: #2d3436; }
+        .container { width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .sensor-display { font-size: 3em; font-weight: bold; margin: 20px; color: #0984e3; }
+        input[type=range] { width: 100%; }
+        
+        .device { margin-top: 30px; padding: 20px; border: 2px dashed #b2bec3; border-radius: 10px; transition: 0.3s; }
+        .device.active { background-color: #ffeaa7; border-color: #fdcb6e; }
+        .fan-icon { font-size: 4em; display: inline-block; }
+        .spin { animation: spin 0.5s linear infinite; }
+        
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .logic-box { background: #2d3436; color: #00cec9; padding: 15px; text-align: left; border-radius: 5px; margin-top: 20px; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Control Automático (Módulo 4)</h1>
+        <p>Mueve el slider para simular el sensor de temperatura.</p>
+        
+        <input type="range" min="0" max="50" value="20" oninput="updateSim(this.value)">
+        
+        <div class="sensor-display"><span id="temp-val">20</span>°C</div>
+
+        <div class="logic-box">
+            if temperatura > 28:<br>
+            &nbsp;&nbsp;ventilador.on()<br>
+            else:<br>
+            &nbsp;&nbsp;ventilador.off()
+        </div>
+
+        <div id="fan-device" class="device">
+            <div id="fan-icon" class="fan-icon">❄️</div>
+            <h3 id="fan-status">Ventilador APAGADO</h3>
+        </div>
+    </div>
+
+    <script>
+        function updateSim(val) {
+            document.getElementById('temp-val').innerText = val;
+            const fan = document.getElementById('fan-device');
+            const icon = document.getElementById('fan-icon');
+            const status = document.getElementById('fan-status');
+            
+            if (val > 28) {
+                fan.classList.add('active');
+                icon.innerText = "Here is a fan spinning (imagined)"; 
+                icon.innerHTML = "🌀"; // Emoji changes
+                icon.classList.add('spin');
+                status.innerText = "Ventilador ENCENDIDO (Refrigerando)";
+                status.style.color = "#d63031";
+            } else {
+                fan.classList.remove('active');
+                icon.innerHTML = "❄️";
+                icon.classList.remove('spin');
+                status.innerText = "Ventilador APAGADO (Ahorro energía)";
+                status.style.color = "#2d3436";
+            }
+        }
+    </script>
+</body>
+</html>

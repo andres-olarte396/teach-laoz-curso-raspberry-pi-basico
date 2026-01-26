@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Terminal Linux (Mod 2)</title>
+    <style>
+        body { background: #1e1e1e; color: #0f0; font-family: 'Courier New', Courier, monospace; padding: 20px; }
+        #terminal-window { border: 2px solid #333; height: 400px; padding: 10px; overflow-y: auto; background: black; }
+        .line { margin: 5px 0; }
+        .prompt { color: #87CEEB; font-weight: bold; }
+        input { background: transparent; border: none; color: white; outline: none; font-family: inherit; width: 50%; font-size: 1em; }
+    </style>
+</head>
+<body>
+    <h1>Módulo 2: Simulador de Terminal</h1>
+    <p>Prueba comandos básicos: <code>ls</code>, <code>pwd</code>, <code>mkdir carpeta</code>, <code>clear</code>, <code>help</code></p>
+    
+    <div id="terminal-window" onclick="document.getElementById('cmd-input').focus()">
+        <div class="line">Raspberry Pi OS - Terminal Simulator</div>
+        <div id="history"></div>
+        <div class="line">
+            <span class="prompt">pi@raspberrypi:~$</span> 
+            <input type="text" id="cmd-input" autocomplete="off" autofocus onkeydown="handleCommand(event)">
+        </div>
+    </div>
+
+    <script>
+        // Simulamos un sistema de archivos simple
+        let fileSystem = {
+            '~': ['Documents', 'Downloads', 'python_scripts'],
+            '~/Documents': ['nota.txt', 'tarea.doc'],
+            '~/Downloads': [],
+            '~/python_scripts': ['hola.py']
+        };
+        let currentPath = '~';
+
+        function handleCommand(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('cmd-input');
+                const cmdLine = input.value.trim();
+                const history = document.getElementById('history');
+
+                // 1. Mostrar comando ejecutado
+                history.innerHTML += `<div class="line"><span class="prompt">pi@raspberrypi:${currentPath}$</span> ${cmdLine}</div>`;
+
+                // 2. Procesar comando
+                let output = "";
+                const parts = cmdLine.split(' ');
+                const cmd = parts[0];
+                const arg = parts[1];
+
+                switch(cmd) {
+                    case 'help':
+                        output = "Comandos disponibles: ls, pwd, cd, mkdir, clear";
+                        break;
+                    case 'pwd':
+                        output = `/home/pi${currentPath === '~' ? '' : currentPath.replace('~', '')}`;
+                        break;
+                    case 'ls':
+                        if (fileSystem[currentPath]) {
+                            output = fileSystem[currentPath].join('  ');
+                        }
+                        break;
+                    case 'mkdir':
+                        if (arg) {
+                            fileSystem[currentPath].push(arg);
+                            output = ""; 
+                        } else {
+                            output = "mkdir: falta el operando";
+                        }
+                        break;
+                    case 'clear':
+                        history.innerHTML = "";
+                        output = null; // Para no añadir línea vacía
+                        break;
+                    case '':
+                        output = null;
+                        break;
+                    default:
+                        output = `bash: ${cmd}: orden no encontrada`;
+                }
+
+                if (output !== null) {
+                    history.innerHTML += `<div class="line">${output}</div>`;
+                }
+
+                input.value = "";
+                document.getElementById('terminal-window').scrollTop = document.getElementById('terminal-window').scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
